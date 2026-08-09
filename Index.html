@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Un regalo para ti</title>
+
+<style>
+
+/* =====================================================
+   CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: #bceaff;
+
+  font-family: Georgia, serif;
+}
+
+
+/* =====================================================
+   ESCENA
+===================================================== */
+
+.escena {
+
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+
+    linear-gradient(
+      to bottom,
+      #a9e2ff 0%,
+      #dff7ff 53%,
+      #8fc96d 53%,
+      #6daa55 100%
+    );
+}
+
+
+/* =====================================================
+   ARCOÍRIS 🌈
+===================================================== */
+
+.arcoiris {
+
+  position: absolute;
+
+  width: 560px;
+  height: 280px;
+
+  left: 50%;
+  top: 5%;
+
+  transform: translateX(-50%);
+
+  border-radius:
+    560px 560px 0 0;
+
+  background:
+
+    radial-gradient(
+      ellipse at center bottom,
+
+      transparent 0 38%,
+
+      #f06b6b 39% 43%,
+
+      #f5a45d 44% 48%,
+
+      #f6df68 49% 53%,
+
+      #85ce7d 54% 58%,
+
+      #70c7dd 59% 63%,
+
+      #9a8dd8 64% 68%,
+
+      transparent 69%
+    );
+
+  opacity: .78;
+
+  z-index: 1;
+}
+
+
+/* =====================================================
+   SOL ☀️
+===================================================== */
+
+.sol {
+
+  position: absolute;
+
+  width: 85px;
+  height: 85px;
+
+  right: 8%;
+  top: 8%;
+
+  background: #ffe38d;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 25px #fff0aa,
+    0 0 50px #ffe9a8;
+
+  z-index: 2;
+}
+
+
+/* =====================================================
+   NUBES ☁️
+===================================================== */
+
+.nube {
+
+  position: absolute;
+
+  width: 120px;
+  height: 35px;
+
+  background: white;
+
+  border-radius: 40px;
+
+  opacity: .8;
+
+  z-index: 3;
+}
+
+.nube::before,
+.nube::after {
+
+  content: "";
+
+  position: absolute;
+
+  background: white;
+
+  border-radius: 50%;
+}
+
+.nube::before {
+
+  width: 55px;
+  height: 55px;
+
+  left: 20px;
+  bottom: 5px;
+}
+
+.nube::after {
+
+  width: 45px;
+  height: 45px;
+
+  right: 20px;
+  bottom: 4px;
+}
+
+.nube1 {
+
+  top: 17%;
+  left: 5%;
+}
+
+.nube2 {
+
+  top: 28%;
+  right: 8%;
+
+  transform: scale(.7);
+}
+
+
+/* =====================================================
+   TÍTULO
+===================================================== */
+
+.titulo {
+
+  position: absolute;
+
+  top: 5%;
+
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  width: 100%;
+
+  text-align: center;
+
+  color: #704936;
+
+  font-size:
+    clamp(23px, 5vw, 40px);
+
+  text-shadow:
+    2px 2px white,
+    0 0 10px white;
+
+  z-index: 40;
+}
+
+
+/* =====================================================
+   SUELO
+===================================================== */
+
+.suelo {
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 100%;
+  height: 45%;
+
+  background:
+
+    radial-gradient(
+      circle at 20% 30%,
+      #a16b48 0 3px,
+      transparent 4px
+    ),
+
+    radial-gradient(
+      circle at 70% 60%,
+      #69432e 0 4px,
+      transparent 5px
+    ),
+
+    radial-gradient(
+      circle at 45% 80%,
+      #996044 0 3px,
+      transparent 4px
+    ),
+
+    #875237;
+
+  z-index: 4;
+}
+
+
+/* =====================================================
+   HIERBA
+===================================================== */
+
+.hierba {
+
+  position: absolute;
+
+  bottom: 43%;
+
+  width: 100%;
+  height: 25px;
+
+  background: #5d9f4c;
+
+  border-radius:
+    50% 50% 0 0;
+
+  z-index: 5;
+}
+
+
+/* =====================================================
+   FLORES DEL JARDÍN 🌸
+===================================================== */
+
+.flor {
+
+  position: absolute;
+
+  width: 45px;
+  height: 45px;
+
+  z-index: 8;
+}
+
+.flor .centro {
+
+  position: absolute;
+
+  width: 15px;
+  height: 15px;
+
+  left: 15px;
+  top: 15px;
+
+  background: #e4a52c;
+
+  border-radius: 50%;
+
+  z-index: 4;
+}
+
+.petalo {
+
+  position: absolute;
+
+  width: 18px;
+  height: 25px;
+
+  left: 13px;
+  top: 0;
+
+  background: #f58bb1;
+
+  border-radius: 50%;
+
+  transform-origin:
+    50% 22px;
+}
+
+.petalo:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.petalo:nth-child(3) {
+  transform: rotate(90deg);
+}
+
+.petalo:nth-child(4) {
+  transform: rotate(135deg);
+}
+
+.petalo:nth-child(5) {
+  transform: rotate(180deg);
+}
+
+.petalo:nth-child(6) {
+  transform: rotate(225deg);
+}
+
+.petalo:nth-child(7) {
+  transform: rotate(270deg);
+}
+
+.petalo:nth-child(8) {
+  transform: rotate(315deg);
+}
+
+.tallo {
+
+  position: absolute;
+
+  width: 4px;
+  height: 55px;
+
+  left: 21px;
+  top: 35px;
+
+  background: #4e8e42;
+}
+
+.flor1 {
+
+  left: 7%;
+  bottom: 30%;
+}
+
+.flor2 {
+
+  left: 23%;
+  bottom: 24%;
+
+  transform: scale(.7);
+}
+
+.flor3 {
+
+  right: 10%;
+  bottom: 29%;
+
+  transform: scale(1.1);
+}
+
+.flor4 {
+
+  right: 27%;
+  bottom: 22%;
+
+  transform: scale(.75);
+}
+
+
+/* =====================================================
+   MADRIGUERA
+===================================================== */
+
+.madriguera {
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 7%;
+
+  transform:
+    translateX(-50%);
+
+  width: 310px;
+  height: 190px;
+
+  z-index: 20;
+}
+
+
+/* Montículo */
+
+.monticulo {
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 310px;
+  height: 150px;
+
+  background: #70432f;
+
+  border-radius:
+    55% 55%
+    10% 10%;
+}
+
+
+/* Entrada oscura */
+
+.entrada {
+
+  position: absolute;
+
+  left: 65px;
+  bottom: 12px;
+
+  width: 180px;
+  height: 130px;
+
+  background: #211918;
+
+  border-radius:
+    90px 90px
+    20px 20px;
+}
+
+
+/* =====================================================
+   RATONCITO 🐭
+===================================================== */
+
+.raton {
+
+  position: absolute;
+
+  width: 115px;
+  height: 145px;
+
+  left: 97px;
+
+  /*
+     ESTÁ COMPLETAMENTE DENTRO
+     DE LA MADRIGUERA AL PRINCIPIO
+  */
+
+  bottom: 0;
+
+  z-index: 22;
+
+  transform:
+    translateY(105px);
+
+  transition:
+    transform 2s
+    cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* =====================================================
+   CUERPO
+===================================================== */
+
+.cuerpo {
+
+  position: absolute;
+
+  width: 75px;
+  height: 85px;
+
+  left: 20px;
+  bottom: 5px;
+
+  background: #9d9da3;
+
+  border-radius:
+    50% 50%
+    40% 40%;
+}
+
+
+/* =====================================================
+   CABEZA
+===================================================== */
+
+.cabeza {
+
+  position: absolute;
+
+  width: 85px;
+  height: 78px;
+
+  left: 15px;
+  top: 5px;
+
+  background: #aaaab0;
+
+  border-radius: 50%;
+
+  z-index: 5;
+}
+
+
+/* =====================================================
+   OREJAS
+===================================================== */
+
+.oreja {
+
+  position: absolute;
+
+  width: 38px;
+  height: 42px;
+
+  top: -13px;
+
+  background: #aaaab0;
+
+  border-radius: 50%;
+
+  z-index: 2;
+}
+
+.oreja::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 23px;
+  height: 27px;
+
+  left: 7px;
+  top: 7px;
+
+  background: #e9a0af;
+
+  border-radius: 50%;
+}
+
+.oreja.izq {
+
+  left: 2px;
+}
+
+.oreja.der {
+
+  right: 2px;
+}
+
+
+/* =====================================================
+   OJOS
+===================================================== */
+
+.ojo {
+
+  position: absolute;
+
+  width: 9px;
+  height: 12px;
+
+  top: 31px;
+
+  background: #25252a;
+
+  border-radius: 50%;
+
+  z-index: 8;
+}
+
+.ojo.izq {
+
+  left: 25px;
+}
+
+.ojo.der {
+
+  right: 25px;
+}
+
+
+/* =====================================================
+   NARIZ
+===================================================== */
+
+.nariz {
+
+  position: absolute;
+
+  width: 13px;
+  height: 10px;
+
+  left: 36px;
+  bottom: 23px;
+
+  background: #db7188;
+
+  border-radius: 50%;
+
+  z-index: 8;
+}
+
+
+/* =====================================================
+   BIGOTES
+===================================================== */
+
+.bigote {
+
+  position: absolute;
+
+  width: 42px;
+  height: 1px;
+
+  top: 50px;
+
+  background: #555;
+
+  z-index: 8;
+}
+
+.b1 {
+
+  left: -22px;
+
+  transform:
+    rotate(10deg);
+}
+
+.b2 {
+
+  left: -22px;
+  top: 57px;
+
+  transform:
+    rotate(-8deg);
+}
+
+.b3 {
+
+  right: -22px;
+
+  transform:
+    rotate(-10deg);
+}
+
+.b4 {
+
+  right: -22px;
+  top: 57px;
+
+  transform:
+    rotate(8deg);
+}
+
+
+/* =====================================================
+   TRAJE 👔
+===================================================== */
+
+.chaleco {
+
+  position: absolute;
+
+  width: 70px;
+  height: 65px;
+
+  left: 22px;
+  bottom: 15px;
+
+  background: #263d5a;
+
+  border-radius:
+    20px 20px
+    35px 35px;
+
+  z-index: 6;
+}
+
+.camisa {
+
+  position: absolute;
+
+  width: 26px;
+  height: 55px;
+
+  left: 22px;
+  top: 0;
+
+  background: #f9f7ed;
+
+  clip-path:
+    polygon(
+      0 0,
+      50% 25%,
+      100% 0,
+      75% 100%,
+      25% 100%
+    );
+}
+
+.corbatin {
+
+  position: absolute;
+
+  width: 18px;
+  height: 23px;
+
+  left: 26px;
+  top: 9px;
+
+  background: #c94c55;
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      70% 100%,
+      30% 100%
+    );
+}
+
+
+/* =====================================================
+   BRAZOS
+===================================================== */
+
+.brazo {
+
+  position: absolute;
+
+  width: 18px;
+  height: 48px;
+
+  bottom: 28px;
+
+  background: #98989e;
+
+  border-radius: 20px;
+
+  z-index: 5;
+
+  transition:
+    transform 1.3s
+    cubic-bezier(.2,.8,.2,1);
+}
+
+.brazo.izq {
+
+  left: 12px;
+
+  transform:
+    rotate(25deg);
+}
+
+.brazo.der {
+
+  right: 12px;
+
+  transform:
+    rotate(-25deg);
+}
+
+
+/* =====================================================
+   MANITOS 🤲
+===================================================== */
+
+.mano {
+
+  position: absolute;
+
+  width: 24px;
+  height: 24px;
+
+  bottom: 43px;
+
+  background: #aaaab0;
+
+  border-radius: 50%;
+
+  z-index: 35;
+
+  opacity: 0;
+
+  transition:
+    transform 1.3s
+    cubic-bezier(.2,.8,.2,1),
+    opacity .5s;
+}
+
+.mano-izq {
+
+  left: 20px;
+
+  transform:
+    translate(0,0);
+}
+
+.mano-der {
+
+  right: 20px;
+
+  transform:
+    translate(0,0);
+}
+
+
+/* =====================================================
+   COLA
+===================================================== */
+
+.cola {
+
+  position: absolute;
+
+  width: 80px;
+  height: 45px;
+
+  right: -55px;
+  bottom: 20px;
+
+  border:
+    6px solid #99999f;
+
+  border-left: 0;
+  border-bottom: 0;
+
+  border-radius: 50%;
+
+  transform:
+    rotate(15deg);
+}
+
+
+/* =====================================================
+   RAMO GRANDE 💐
+===================================================== */
+
+.ramo {
+
+  position: absolute;
+
+  /*
+     Sale desde el cuerpo
+     del ratoncito
+  */
+
+  left: -5px;
+  top: 15px;
+
+  width: 140px;
+  height: 150px;
+
+  z-index: 34;
+
+  opacity: 0;
+
+  transform:
+    translateX(-10px)
+    rotate(-12deg)
+    scale(.75);
+
+  transition:
+    opacity .8s,
+    transform 1.5s
+    cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* =====================================================
+   TALLOS
+===================================================== */
+
+.tallos {
+
+  position: absolute;
+
+  left: 52px;
+  top: 55px;
+
+  width: 9px;
+  height: 90px;
+
+  background: #4e8e42;
+
+  border-radius: 10px;
+
+  transform:
+    rotate(-12deg);
+}
+
+
+/* =====================================================
+   PAPEL DEL RAMO
+===================================================== */
+
+.papel {
+
+  position: absolute;
+
+  width: 90px;
+  height: 85px;
+
+  left: 25px;
+  top: 55px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8e0c5,
+      #e9c39f
+    );
+
+  clip-path:
+    polygon(
+      8% 0,
+      92% 0,
+      100% 100%,
+      50% 78%,
+      0 100%
+    );
+
+  z-index: -1;
+}
+
+
+/* =====================================================
+   FLORES DEL RAMO
+===================================================== */
+
+.mini-flor {
+
+  position: absolute;
+
+  width: 48px;
+  height: 48px;
+}
+
+.mini-centro {
+
+  position: absolute;
+
+  width: 14px;
+  height: 14px;
+
+  left: 17px;
+  top: 17px;
+
+  background: #e5a42d;
+
+  border-radius: 50%;
+
+  z-index: 5;
+}
+
+.mini-petalo {
+
+  position: absolute;
+
+  width: 18px;
+  height: 25px;
+
+  left: 15px;
+  top: 0;
+
+  background: #f58bb1;
+
+  border-radius: 50%;
+
+  transform-origin:
+    50% 22px;
+}
+
+.mini-petalo:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.mini-petalo:nth-child(3) {
+  transform: rotate(90deg);
+}
+
+.mini-petalo:nth-child(4) {
+  transform: rotate(135deg);
+}
+
+.mini-petalo:nth-child(5) {
+  transform: rotate(180deg);
+}
+
+.mini-petalo:nth-child(6) {
+  transform: rotate(225deg);
+}
+
+.mini-petalo:nth-child(7) {
+  transform: rotate(270deg);
+}
+
+.mini-petalo:nth-child(8) {
+  transform: rotate(315deg);
+}
+
+
+/* Posiciones */
+
+.mini1 {
+
+  left: 0;
+  top: 8px;
+}
+
+.mini2 {
+
+  left: 42px;
+  top: 0;
+
+  transform:
+    scale(.95);
+}
+
+.mini3 {
+
+  left: 82px;
+  top: 15px;
+
+  transform:
+    scale(.9);
+}
+
+.mini4 {
+
+  left: 30px;
+  top: 42px;
+
+  transform:
+    scale(.9);
+}
+
+
+/* =====================================================
+   ANIMACIÓN DE SALIDA
+===================================================== */
+
+.raton.salir {
+
+  transform:
+    translateY(-8px);
+}
+
+
+/* =====================================================
+   ANIMACIÓN DE ENTREGA 🤲
+===================================================== */
+
+.raton.entregando .brazo.izq {
+
+  transform:
+    translateX(38px)
+    translateY(-8px)
+    rotate(-45deg);
+}
+
+.raton.entregando .brazo.der {
+
+  transform:
+    translateX(-38px)
+    translateY(-8px)
+    rotate(45deg);
+}
+
+.raton.entregando .mano {
+
+  opacity: 1;
+}
+
+.raton.entregando .mano-izq {
+
+  transform:
+    translateX(48px)
+    translateY(-10px);
+}
+
+.raton.entregando .mano-der {
+
+  transform:
+    translateX(-48px)
+    translateY(-10px);
+}
+
+
+/* =====================================================
+   RAMO SE EXTIENDE
+===================================================== */
+
+.ramo.entregar {
+
+  opacity: 1;
+
+  transform:
+    translateX(75px)
+    translateY(8px)
+    rotate(-3deg)
+    scale(1.25);
+}
+
+
+/* =====================================================
+   PUERTA 🚪
+===================================================== */
+
+.puerta {
+
+  position: absolute;
+
+  left: 76px;
+  bottom: 15px;
+
+  width: 158px;
+  height: 120px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #a9673c,
+      #c47b45,
+      #a9673c
+    );
+
+  border:
+    7px solid #75472e;
+
+  border-radius:
+    80px 80px
+    15px 15px;
+
+  transform-origin:
+    left center;
+
+  transition:
+    transform 1.4s
+    cubic-bezier(.2,.8,.2,1);
+
+  z-index: 40;
+}
+
+
+/* Madera */
+
+.puerta::before,
+.puerta::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  width: 5px;
+  height: 105px;
+
+  background: #8d572f;
+}
+
+.puerta::before {
+
+  left: 45px;
+}
+
+.puerta::after {
+
+  right: 45px;
+}
+
+
+/* Pomo */
+
+.pomo {
+
+  position: absolute;
+
+  width: 14px;
+  height: 14px;
+
+  right: 20px;
+  top: 58px;
+
+  background: #e8c15a;
+
+  border:
+    2px solid #8b6727;
+
+  border-radius: 50%;
+}
+
+
+/* Puerta abierta */
+
+.puerta.abierta {
+
+  transform:
+    rotateY(-105deg);
+}
+
+
+/* =====================================================
+   CORAZONES 💕
+===================================================== */
+
+.corazon {
+
+  position: absolute;
+
+  color: #ef7599;
+
+  font-size: 26px;
+
+  opacity: 0;
+
+  z-index: 70;
+}
+
+.corazon1 {
+
+  left: 38%;
+  bottom: 35%;
+}
+
+.corazon2 {
+
+  left: 55%;
+  bottom: 31%;
+
+  animation-delay:
+    .7s;
+}
+
+.corazon3 {
+
+  left: 66%;
+  bottom: 39%;
+
+  animation-delay:
+    1.3s;
+}
+
+.mostrar-corazones
+.corazon {
+
+  opacity: 1;
+
+  animation:
+    flotar 3s
+    ease-in-out
+    infinite;
+}
+
+@keyframes flotar {
+
+  0% {
+
+    transform:
+      translateY(10px)
+      scale(.7);
+  }
+
+  50% {
+
+    transform:
+      translateY(-25px)
+      scale(1.1);
+  }
+
+  100% {
+
+    transform:
+      translateY(10px)
+      scale(.7);
+  }
+}
+
+
+/* =====================================================
+   FRASE 💗
+===================================================== */
+
+.frase {
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 14%;
+
+  width: 95%;
+
+  transform:
+    translateX(-50%)
+    translateY(30px);
+
+  text-align: center;
+
+  color: white;
+
+  font-size:
+    clamp(30px, 7vw, 55px);
+
+  font-weight: bold;
+
+  text-shadow:
+    2px 3px 0 #a85670,
+    0 0 15px white;
+
+  opacity: 0;
+
+  z-index: 80;
+
+  transition:
+    opacity 1.5s,
+    transform 1.5s;
+}
+
+.frase.mostrar {
+
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =====================================================
+   BOTÓN
+===================================================== */
+
+.boton {
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 18px;
+
+  transform:
+    translateX(-50%);
+
+  padding:
+    12px 35px;
+
+  border: none;
+
+  border-radius: 30px;
+
+  background: #f28cac;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  box-shadow:
+    0 4px 12px
+    rgba(0,0,0,.25);
+
+  z-index: 100;
+
+  transition:
+    transform .2s;
+}
+
+.boton:active {
+
+  transform:
+    translateX(-50%)
+    scale(.94);
+}
+
+
+/* Cuando empieza la historia,
+   escondemos el botón */
+
+.escena.comenzar .boton {
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity .5s;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="escena" id="escena">
+
+
+  <!-- ARCOÍRIS -->
+
+  <div class="arcoiris"></div>
+
+
+  <!-- SOL -->
+
+  <div class="sol"></div>
+
+
+  <!-- NUBES -->
+
+  <div class="nube nube1"></div>
+
+  <div class="nube nube2"></div>
+
+
+  <!-- TÍTULO -->
+
+  <div class="titulo">
+
+    Un pequeño regalo para ti 🌸
+
+  </div>
+
+
+  <!-- SUELO -->
+
+  <div class="suelo"></div>
+
+  <div class="hierba"></div>
+
+
+  <!-- =================================================
+       FLORES
+  ================================================== -->
+
+
+  <div class="flor flor1">
+
+    <div class="tallo"></div>
+
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+
+    <div class="centro"></div>
+
+  </div>
+
+
+  <div class="flor flor2">
+
+    <div class="tallo"></div>
+
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+
+    <div class="centro"></div>
+
+  </div>
+
+
+  <div class="flor flor3">
+
+    <div class="tallo"></div>
+
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+
+    <div class="centro"></div>
+
+  </div>
+
+
+  <div class="flor flor4">
+
+    <div class="tallo"></div>
+
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+    <div class="petalo"></div>
+
+    <div class="centro"></div>
+
+  </div>
+
+
+  <!-- =================================================
+       MADRIGUERA
+  ================================================== -->
+
+  <div class="madriguera">
+
+
+    <div class="monticulo"></div>
+
+
+    <div class="entrada"></div>
+
+
+    <!-- =================================================
+         RATÓN
+    ================================================== -->
+
+    <div
+      class="raton"
+      id="raton"
+    >
+
+
+      <!-- COLA -->
+
+      <div class="cola"></div>
+
+
+      <!-- CUERPO -->
+
+      <div class="cuerpo"></div>
+
+
+      <!-- BRAZOS -->
+
+      <div class="brazo izq"></div>
+
+      <div class="brazo der"></div>
+
+
+      <!-- MANITOS -->
+
+      <div class="mano mano-izq"></div>
+
+      <div class="mano mano-der"></div>
+
+
+      <!-- TRAJE -->
+
+      <div class="chaleco">
+
+        <div class="camisa"></div>
+
+        <div class="corbatin"></div>
+
+      </div>
+
+
+      <!-- CABEZA -->
+
+      <div class="cabeza">
+
+
+        <div class="oreja izq"></div>
+
+        <div class="oreja der"></div>
+
+
+        <div class="ojo izq"></div>
+
+        <div class="ojo der"></div>
+
+
+        <div class="nariz"></div>
+
+
+        <div class="bigote b1"></div>
+
+        <div class="bigote b2"></div>
+
+        <div class="bigote b3"></div>
+
+        <div class="bigote b4"></div>
+
+
+      </div>
+
+
+      <!-- =================================================
+           RAMO
+      ================================================== -->
+
+      <div
+        class="ramo"
+        id="ramo"
+      >
+
+
+        <div class="tallos"></div>
+
+        <div class="papel"></div>
+
+
+        <!-- FLOR 1 -->
+
+        <div class="mini-flor mini1">
+
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+
+          <div class="mini-centro"></div>
+
+        </div>
+
+
+        <!-- FLOR 2 -->
+
+        <div class="mini-flor mini2">
+
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+
+          <div class="mini-centro"></div>
+
+        </div>
+
+
+        <!-- FLOR 3 -->
+
+        <div class="mini-flor mini3">
+
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+
+          <div class="mini-centro"></div>
+
+        </div>
+
+
+        <!-- FLOR 4 -->
+
+        <div class="mini-flor mini4">
+
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+          <div class="mini-petalo"></div>
+
+          <div class="mini-centro"></div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PUERTA
+    ================================================== -->
+
+    <div
+      class="puerta"
+      id="puerta"
+    >
+
+      <div class="pomo"></div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =================================================
+       CORAZONES
+  ================================================== -->
+
+  <div class="corazon corazon1">
+    ♥
+  </div>
+
+  <div class="corazon corazon2">
+    ♥
+  </div>
+
+  <div class="corazon corazon3">
+    ♥
+  </div>
+
+
+  <!-- =================================================
+       MENSAJE
+  ================================================== -->
+
+  <div
+    class="frase"
+    id="frase"
+  >
+
+    Porque lo mereces 💗
+
+  </div>
+
+
+  <!-- =================================================
+       BOTÓN
+  ================================================== -->
+
+  <button
+    class="boton"
+    id="boton"
+    onclick="abrirRegalo()"
+  >
+
+    Abrir
+
+  </button>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   ANIMACIÓN PRINCIPAL
+===================================================== */
+
+let abierto = false;
+
+
+function abrirRegalo() {
+
+
+  if (abierto) {
+
+    return;
+
+  }
+
+
+  abierto = true;
+
+
+  const escena =
+    document.getElementById("escena");
+
+
+  const puerta =
+    document.getElementById("puerta");
+
+
+  const raton =
+    document.getElementById("raton");
+
+
+  const ramo =
+    document.getElementById("ramo");
+
+
+  const frase =
+    document.getElementById("frase");
+
+
+  /*
+     1.
+     Comienza la escena
+  */
+
+  escena.classList.add(
+    "comenzar"
+  );
+
+
+  /*
+     2.
+     Se abre la puerta
+  */
+
+  setTimeout(() => {
+
+    puerta.classList.add(
+      "abierta"
+    );
+
+  }, 300);
+
+
+  /*
+     3.
+     El ratoncito sale
+  */
+
+  setTimeout(() => {
+
+    raton.classList.add(
+      "salir"
+    );
+
+  }, 1300);
+
+
+  /*
+     4.
+     Aparece el ramo
+  */
+
+  setTimeout(() => {
+
+    ramo.classList.add(
+      "entregar"
+    );
+
+  }, 3000);
+
+
+  /*
+     5.
+     El ratoncito extiende
+     sus brazos
+  */
+
+  setTimeout(() => {
+
+    raton.classList.add(
+      "entregando"
+    );
+
+  }, 3300);
+
+
+  /*
+     6.
+     Aparece el mensaje
+  */
+
+  setTimeout(() => {
+
+    frase.classList.add(
+      "mostrar"
+    );
+
+
+    escena.classList.add(
+      "mostrar-corazones"
+    );
+
+  }, 4800);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
